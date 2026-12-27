@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SWAT 4 Guesser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>SWAT 4 Guesser</strong>
+  <span id="round"></span>
+  <span id="time" role="timer"></span>
+  <span id="total"></span>
+</header>
+
+<main id="start" class="panel">
+  <h1>Where was this taken?</h1>
+  <p>Five frames, each from somewhere a player can walk. Pick the map, pick the floor, drop a pin.</p>
+  <p>Up to 5000 points per frame, depending on how close you get. The wrong map scores 0.</p>
+  <p>When the time runs out, your pin counts where it is. No pin scores 0.</p>
+  <p id="timebar">Time per frame <span id="times" role="group" aria-label="Time per frame"></span></p>
+  <button id="play" class="primary">Play</button>
+  <p id="best" class="muted"></p>
+  <div id="top" class="board"></div>
+</main>
+
+<main id="game" hidden>
+  <section id="shot"><img id="frame" alt="Frame to guess"></section>
+  <aside id="guess">
+    <div id="picker">
+      <h2>Which map is it?</h2>
+      <div id="maps"></div>
+    </div>
+    <div id="plan" hidden>
+      <div id="planbar">
+        <button id="back">&larr; Maps</button>
+        <span id="planname"></span>
+        <span id="floors" role="group" aria-label="Floor"></span>
+      </div>
+      <div id="view"><div id="sheet"><img id="planimg" alt="Map from above" draggable="false"><svg id="line"><line/></svg><i id="pin" class="pin" hidden></i><i id="truth" class="pin truth" hidden></i></div></div>
+      <p id="hint" class="muted">Click to place the pin. Scroll or pinch to zoom, drag to move.</p>
+    </div>
+    <div id="result" hidden></div>
+    <button id="submit" class="primary" disabled>Guess</button>
+  </aside>
+</main>
+
+<main id="summary" class="panel" hidden></main>
+
+<script src="data/manifest.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

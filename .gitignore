@@ -1,0 +1,13 @@
+# build output
+/build/
+/renders/
+
+# SWAT 4 content and everything made from it: never commit
+/SWAT4/
+/web/frontend/data/
+*.s4m
+*.usx
+*.utx
+*.ukx
+*.u
+/*.png
